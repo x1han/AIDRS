@@ -1,6 +1,6 @@
 # AIDRS: AI-Aided Isoform Discovery for direct RNA-Seq
 
-**AIDRS** (AI-Aided Isoform Discovery for direct RNA-Seq) is an advanced sequencing data–driven framework for full-length RNA isoform reconstruction and quantification from Oxford Nanopore Technology Direct RNA sequencing. Inspired by [ISAtools](https://github.com/shizhuoxing/ISAtools), AIDRS extends the functionality with additional capabilities for protein coding potential prediction and translation site identification.
+**AIDRS** (AI-Aided Isoform Discovery for direct RNA-Seq) is an advanced sequencing data–driven framework for full-length RNA isoform reconstruction and quantification from Oxford Nanopore Technology Direct RNA sequencing (DRS). Built upon [ISAtools](https://github.com/shizhuoxing/ISAtools) (Chen et al., *Briefings in Bioinformatics*, 2026; [https://doi.org/10.1093/bib/bbag403](https://doi.org/10.1093/bib/bbag403)), AIDRS is a specialized adaptation tailored for DRS data, addressing DRS-specific challenges while extending the framework with transcript boundary refinement, poly(A) tail length assessment, protein coding potential prediction, and translation site identification.
 
 Designed with annotation flexibility and biological fidelity in mind, AIDRS supports isoform identification with high precision and recall, and accurately resolves splice junctions and transcript boundaries directly from read evidence.
 
@@ -140,31 +140,14 @@ AIDRS's `aidrs.transcript_model.gtf`, `aidrs.transcript_model.fasta` can feed th
 
 ---
 
+## 📚 References
+
+If you use AIDRS or build upon its underlying isoform reconstruction framework, please also cite ISAtools:
+
+- Chen, H., Zhang, Y.-C., Dai, Q., & Shi, Z.-X. (2026). Efficient reconstruction of full-length RNA isoforms using ISAtools and large-scale PacBio circular consensus sequencing data. *Briefings in Bioinformatics*, 27(4), bbag403. [https://doi.org/10.1093/bib/bbag403](https://doi.org/10.1093/bib/bbag403)
+
+---
+
 ## License
 
-AIDRS's own source code is licensed under the **GNU General Public License v3.0 only**
-(`GPL-3.0-only`); see [`LICENSE`](LICENSE). Copyright (C) 2025-2026 Xi Han.
-
-This repository bundles third-party components that are **not** covered by the GPL and keep their
-own terms; the `aidrs` wheel additionally ships the TranslationAI source and its trained weights:
-
-| Component | Upstream | Terms |
-|---|---|---|
-| `aided/Puffin/` — model code and `resources/puffin.pth` | [jzhoulab/puffin](https://github.com/jzhoulab/puffin) | Academic research use only; commercial use and use by for-profit entities are expressly prohibited (BSD-3-Clause-style text carrying a non-commercial restriction; see `aided/Puffin/LICENSE`) |
-| `aided/TranslationAI/` — source | [rnasys/TranslationAI](https://github.com/rnasys/TranslationAI) | GNU AGPL v3.0 (upstream's `LICENSE` file; upstream's README and `setup.py` say "GPLv3" — upstream is internally inconsistent, and so is this copy's locally authored `pyproject.toml`) |
-| `aided/TranslationAI/translationai/models/*.h5` — trained weights, shipped in the wheel | same | Stated upstream as [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (academic and non-commercial use); upstream publishes no separate license text for the weights and lists Xiaojuan Fan as its author |
-
-Notes:
-
-- AIDRS **imports** the Puffin and TranslationAI code into the same process, so in a checkout the
-  bundle is a combined work rather than a mere aggregation. GPLv3 §13 / AGPLv3 §13 permit
-  combining GPLv3 code with the AGPL-3.0 TranslationAI source; if you modify that combination and
-  let users interact with it remotely, AGPLv3 §13's network-source clause applies to it.
-- The Puffin terms are **not** GPL-compatible (academic research use only). Consequently the
-  repository distribution is **not licensed for use, modification or redistribution for commercial
-  or for-profit purposes**, regardless of the GPL terms applying to AIDRS's own code; in the wheel
-  the same restriction follows from the non-commercial weights.
-- The trained TranslationAI weights are non-commercial (CC BY-NC 4.0) and are not conveyed under
-  GPL terms.
-- Both vendored copies carry local modifications (thread pinning, model-path resolution,
-  documentation fixes), which is why the AGPL's source-offer obligations are live.
+AIDRS's own source code is licensed under the GNU General Public License v3.0 only (GPL-3.0-only); see [LICENSE](LICENSE). Copyright (C) 2025-2026 Xi Han.
