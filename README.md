@@ -142,7 +142,7 @@ AIDRS's `aidrs.transcript_model.gtf`, `aidrs.transcript_model.fasta` can feed th
 
 ## 📚 References
 
-If you use AIDRS or build upon its underlying isoform reconstruction framework, please also cite ISAtools:
+If you use AIDRS in your research, please cite the following articles:
 
 - Chen, H., Zhang, Y.-C., Dai, Q., & Shi, Z.-X. (2026). Efficient reconstruction of full-length RNA isoforms using ISAtools and large-scale PacBio circular consensus sequencing data. *Briefings in Bioinformatics*, 27(4), bbag403. [https://doi.org/10.1093/bib/bbag403](https://doi.org/10.1093/bib/bbag403)
 
